@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Asosiasi Praktisi Hukum Pelayaran Indonesia (Prahulayar Indonesia)">
 <title>Prahulayar Indonesia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -174,15 +175,57 @@ section.block + section.block { border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .member { grid-template-columns: 1fr; padding: 32px 24px; } }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .contact > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .contact .label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .contact .val { font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
 .contact .val a { text-decoration: none; }
 .contact .val a:hover { text-decoration: underline; }
 .placeholder { color: var(--muted); border-bottom: 1px dashed var(--muted); font-weight: 500; }
-@media (max-width: 860px) { .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+
+/* Mandate */
+.mandate { margin-top: 56px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 32px; }
+.mandate h3 { font-size: 1.35rem; font-weight: 750; }
+.mandate .intro { color: var(--muted); margin-top: 10px; }
+.mandate ol { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; }
+.mandate ol li::marker { font-family: var(--font-mono); color: var(--blue-ink); }
+@media (max-width: 760px) { .mandate { grid-template-columns: 1fr; padding: 24px; } }
+
+/* Members */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.members { width: 100%; border-collapse: collapse; min-width: 480px; }
+.members th { text-align: left; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.members td { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.members tr:last-child td { border-bottom: 0; }
+.members td:first-child { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; width: 64px; }
+.members-note { margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
+
+/* Press release */
+.pr-topics { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-topics li { font-family: var(--font-display); font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+details.pr { margin-top: 6px; }
+details.pr summary { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; color: #FFFFFF; background: var(--navy); padding: 10px 18px; border-radius: 8px; list-style: none; }
+details.pr summary::-webkit-details-marker { display: none; }
+details.pr summary::after { content: "\25BE"; transition: transform .2s; }
+details.pr[open] summary::after { transform: rotate(180deg); }
+details.pr .close-label, details.pr[open] .open-label { display: none; }
+details.pr[open] .close-label { display: inline; }
+.pr-body { margin-top: 20px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 14px; }
+.pr-body p { color: var(--ink); text-align: left; }
+.pr-body h4 { font-family: var(--font-display); font-stretch: 112%; font-size: 1.1rem; font-weight: 700; margin: 18px 0 0; color: var(--blue-ink); }
+.pr-body sup { font-family: var(--font-mono); font-size: 0.7em; }
+.pr-body sup a { text-decoration: none; }
+.pr-table { overflow-x: auto; }
+.pr-table table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+.pr-table th { text-align: left; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.pr-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pr-table td:first-child { font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
+.pr-notes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.pr-notes ol { margin: 0; padding-left: 1.6em; display: grid; gap: 8px; }
+.pr-notes p { color: var(--muted); overflow-wrap: anywhere; }
+.pr-notes .footnote-back { text-decoration: none; margin-left: 4px; }
+@media (max-width: 560px) { .pr-body { padding: 18px; } }
 
 /* Footer */
 .site-foot { border-top: 1px solid var(--line); padding-block: 40px; color: var(--muted); font-size: 0.92rem; }
@@ -205,6 +248,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
       <a href="#tentang">Tentang</a>
       <a href="#fokus">Fokus Kajian</a>
       <a href="#pengurus">Pengurus</a>
+      <a href="#anggota">Anggota</a>
       <a href="#kabar">Kabar &amp; Sikap</a>
       <a href="#kontak">Kontak</a>
       <a class="cta" href="#keanggotaan">Bergabung</a>
@@ -218,7 +262,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
       <div>
         <div class="bearing"><span>Asosiasi Praktisi Hukum Pelayaran Indonesia</span><i>Est. 23.09.2025</i></div>
         <h1>Rumah bersama untuk <em>hukum pelayaran</em> Indonesia.</h1>
-        <p class="lede">Prahulayar Indonesia mempertemukan advokat, akademisi, regulator, dan pelaku industri pelayaran untuk memperbarui hukum pelayaran nasional dan mendorong Indonesia menjadi poros pelayaran dunia.</p>
+        <p class="lede">Prahulayar Indonesia adalah wadah kolaborasi bagi para praktisi, pemerhati, dan pemangku kepentingan di bidang pelayaran untuk membangun kerangka hukum pelayaran yang komprehensif, kuat, dan adaptif.</p>
         <div class="actions">
           <a class="btn btn-light" href="#keanggotaan">Bergabung sebagai anggota</a>
           <a class="btn btn-ghost" href="#tentang">Tentang kami</a>
@@ -235,30 +279,25 @@ section.block + section.block { border-top: 1px solid var(--line); }
     <div class="wrap">
       <div class="sec-head">
         <div class="bearing">Tentang</div>
-        <h2>Lahir dari kegelisahan bahwa hukum pelayaran kita tertinggal.</h2>
+        <h2>Kerangka hukum yang kuat untuk negara kepulauan terbesar di dunia.</h2>
       </div>
       <div class="about">
         <div class="prose">
-          <p>Prahulayar Indonesia dideklarasikan di Jakarta pada 23 September 2025, bertepatan dengan peringatan Hari Maritim Nasional. Para pendirinya sepakat bahwa Indonesia, yang pernah memelopori konsep negara kepulauan di forum internasional, kini tertinggal dalam pengembangan hukum pelayaran.</p>
-          <p>Asosiasi ini dibentuk sebagai wadah terbuka dan lintas profesi. Kepentingan sektoral dikesampingkan agar para praktisi, akademisi, dan pemangku kepentingan dapat bergerak bersama memperkuat sistem hukum pelayaran nasional dan menyelaraskannya dengan kebutuhan global.</p>
+          <p>Negara Kesatuan Republik Indonesia adalah negara kepulauan terbesar di dunia yang sejak dahulu memiliki posisi geografis sangat sentral bagi aktivitas pelayaran internasional. Karena itu, Indonesia membutuhkan kerangka hukum yang komprehensif, kuat, dan adaptif untuk mendukung kegiatan pelayaran yang berkeadilan, aman, dan berkelanjutan.</p>
+          <p>Didorong semangat perayaan Hari Maritim Nasional dan 80 tahun kemerdekaan Republik Indonesia, para praktisi dan pemerhati hukum pelayaran dari seluruh Indonesia mendeklarasikan Asosiasi Praktisi Hukum Pelayaran Indonesia (Prahulayar Indonesia) di Jakarta pada 23 September 2025, sebagai wadah kolaborasi bagi para pemangku kepentingan di bidang pelayaran.</p>
           <blockquote class="quote">
-            <p>“Kita memiliki rumah bersama yang multi background.”</p>
-            <footer>Bama Djokonugroho, Ketua Prahulayar Indonesia</footer>
+            <p><span class="placeholder">[insert information]</span></p>
+            <footer>Bama Djokonugroho, Ketua Umum Prahulayar Indonesia</footer>
           </blockquote>
         </div>
         <div class="vm">
           <div>
-            <h3>Visi <span class="draft">Draf</span></h3>
-            <p>Sistem hukum pelayaran Indonesia yang modern, berkepastian, dan diakui secara global, yang menopang Indonesia sebagai poros pelayaran dunia.</p>
+            <h3>Visi</h3>
+            <p><span class="placeholder">[insert information]</span></p>
           </div>
           <div>
-            <h3>Misi <span class="draft">Draf</span></h3>
-            <ol>
-              <li>Mendorong pembaruan peraturan perundang-undangan di bidang pelayaran.</li>
-              <li>Menjadi forum kajian dan diskusi lintas profesi tentang hukum pelayaran.</li>
-              <li>Meningkatkan kapasitas dan kompetensi praktisi hukum pelayaran.</li>
-              <li>Menyampaikan pandangan hukum atas peristiwa dan kebijakan pelayaran nasional.</li>
-            </ol>
+            <h3>Misi</h3>
+            <p><span class="placeholder">[insert information]</span></p>
           </div>
         </div>
       </div>
@@ -293,21 +332,40 @@ section.block + section.block { border-top: 1px solid var(--line); }
         <div class="chair">
           <div class="avatar" aria-hidden="true">BD</div>
           <div>
-            <div class="role">Ketua</div>
+            <div class="role">Ketua Umum</div>
             <h3>Bama Djokonugroho</h3>
           </div>
-          <p>Ketua Pusat Studi Hukum Maritim. Memimpin deklarasi Prahulayar Indonesia pada 23 September 2025.</p>
+          <p><span class="placeholder">[insert information]</span></p>
         </div>
         <div>
           <dl class="roster">
             <div><dt>Wakil Ketua</dt><dd>Dalam pembentukan</dd></div>
             <div><dt>Sekretaris Jenderal</dt><dd>Dalam pembentukan</dd></div>
             <div><dt>Bendahara</dt><dd>Dalam pembentukan</dd></div>
-            <div><dt>Kelompok Kerja AD/ART</dt><dd>Dalam pembentukan</dd></div>
           </dl>
-          <p class="roster-note">Susunan pengurus lengkap akan diumumkan setelah kepengurusan dan badan hukum asosiasi resmi terbentuk.</p>
+          <p class="roster-note">Susunan pengurus lengkap akan diumumkan setelah struktur kepengurusan resmi terbentuk.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="anggota">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bearing">Daftar Anggota</div>
+        <h2>Awak kapal Prahulayar.</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="members">
+          <thead><tr><th>No.</th><th>Nama</th><th>Profesi / Instansi</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td><span class="placeholder">[insert information]</span></td><td><span class="placeholder">[insert information]</span></td></tr>
+            <tr><td>02</td><td><span class="placeholder">[insert information]</span></td><td><span class="placeholder">[insert information]</span></td></tr>
+            <tr><td>03</td><td><span class="placeholder">[insert information]</span></td><td><span class="placeholder">[insert information]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="members-note">Daftar anggota diperbarui secara berkala.</p>
     </div>
   </section>
 
@@ -319,11 +377,129 @@ section.block + section.block { border-top: 1px solid var(--line); }
         <p>Kegiatan, pernyataan sikap, dan liputan media tentang Prahulayar Indonesia.</p>
       </div>
       <div class="log">
-        <article class="statement">
-          <div><time datetime="2026-10">Oktober 2026</time><span class="kind">Sikap</span></div>
-          <h3>Sebulan pascakecelakaan Virgo Transport 8, Prahulayar desak audit keselamatan kapal</h3>
-          <p>Prahulayar Indonesia mendesak dilakukannya audit keselamatan kapal secara menyeluruh agar kecelakaan serupa tidak terulang.</p>
-          <a class="src" href="https://mediaindonesia.com/ekonomi/947171/sebulan-pascakecelakaan-virgo-transport-8-prahulayar-desak-audit-keselamatan-kapal" target="_blank" rel="noopener">Baca di Media Indonesia →</a>
+        <article class="statement" id="siaran-pers">
+          <div><time datetime="2026-10-20">20 Oktober 2026</time><span class="kind">Siaran Pers</span></div>
+          <h3>1 Bulan Pasca Musibah Kecelakaan KMP VIRGO TRANSPORT 8: Prahulayar Indonesia Ingatkan Urgensi Reformasi Hukum di Bidang Pelayaran</h3>
+          <p>Lebih dari satu bulan setelah KMP VIRGO TRANSPORT 8 terbalik di perairan Masalembo, Laut Jawa, pada 13 September 2026, Prahulayar Indonesia melalui Ketua Umum Bama Djokonugroho mengingatkan seluruh pemangku kepentingan tentang urgensi reformasi hukum di sektor pelayaran.</p>
+          <ul class="pr-topics" aria-label="Pokok bahasan">
+            <li>Penyidikan dugaan tindak pidana</li><li>Modifikasi kapal &amp; wilayah pelayaran</li><li>Investigasi KNKT</li><li>Pemilik/operator kapal</li><li>Kompensasi penolongan</li><li>Hak korban &amp; ahli waris</li><li>Salvage &amp; kerangka kapal</li><li>Musim cuaca ekstrem</li>
+          </ul>
+          <details class="pr" id="siaran-pers-isi">
+            <summary><span class="open-label">Baca siaran pers lengkap</span><span class="close-label">Tutup siaran pers</span></summary>
+            <div class="pr-body">
+<p>Lebih dari 1 (satu) bulan pasca terjadinya musibah kecelakaan yang menimpa KMP VIRGO TRANSPORT 8 yang terbalik di perairan Masalembo, Laut Jawa, pada Minggu, 13 September 2026, Asosiasi Praktisi Hukum Pelayaran Indonesia (“<strong>Prahulayar Indonesia”</strong>) melalui Ketua Umumnya, Bama Djokonugroho, kembali mengingatkan semua pemangku kepentingan di bidang Pelayaran di Indonesia tentang urgensi reformasi hukum di sektor Pelayaran.</p>
+<p>Berdasarkan informasi dari berbagai sumber, Prahulayar Indonesia mencatat bahwa Tim SAR Gabungan telah menemukan 190 dari 243 orang di atas kapal, dengan rincian 108 orang selamat dan 82 orang meninggal dunia, sementara 53 orang lainnya masih dalam pencarian.</p>
+<p>Selain menyampaikan duka cita dan keprihatinan yang mendalam terhadap para korban dan keluarganya, Prahulayar Indonesia mendorong otoritas yang berwenang untuk terus mengevaluasi dan meningkatkan efektivitas operasi pencarian dan evakuasi korban yang masih berlangsung hingga saat ini. Prahulayar Indonesia juga menghimbau agar penegakan hukum sehubungan dengan insiden ini dilakukan secara transparan dan akuntabel, serta proporsional dan profesional dengan mempertimbangkan ketentuan dan prinsip hukum yang berlaku.</p>
+<h4>Penyidikan Dugaan Tindak Pidana</h4>
+<p>Prahulayar Indonesia memahami bahwa penyidik dari Kepolisian Republik Indonesia (“<strong>Polri</strong>”) telah menetapkan empat orang sebagai Tersangka, yaitu nakhoda KMP VIRGO TRANSPORT 8 berinisial AY serta tiga pegawai PT Virgo Karya Shipping berinisial LBA (agen), RH (Manager Operasional), dan YR (General Manager Cabang Surabaya), dalam dugaan tindak pidana pelayaran berupa kelalaian, penyertaan, dan pembantuan yang berkaitan dengan tenggelamnya KMP VIRGO TRANSPORT 8. Penyidik menerapkan Pasal 302 ayat (3) Undang-Undang Nomor 17 Tahun 2008 sebagaimana diubah terakhir kali dengan Undang-Undang No. 66 Tahun 2024 ("<strong>UU Pelayaran</strong>") dan Pasal 474 ayat (3) Kitab Undang-Undang Hukum Pidana (“<strong>KUHP</strong>”), serta Pasal 20 dan Pasal 21 Undang-Undang Nomor 1 Tahun 2023 tentang KUHP.</p>
+<p>Tanpa mengurangi rasa hormat terhadap kewenangan penyidik, Prahulayar Indonesia memandang bahwa penetapan tersangka dan penahanan terhadap Nakhoda berpotensi dianggap prematur. Hal ini karena unsur pidana yang disangkakan, khususnya unsur “mengetahui kapal tidak laik laut” dalam Pasal 302 ayat (3) UU Pelayaran dan unsur kealpaan dalam Pasal 474 ayat (3) KUHP, seharusnya merujuk kepada pada hasil penilaian dari otoritas yang berwenang untuk memeriksa penerapan standar profesi kepelautan. Terkait dengan hal ini, UU Pelayaran telah memberikan kewenangan kepada Mahkamah Pelayaran, untuk memeriksa dan menegakkan kode etik profesi dan kompetensi Nakhoda dan/atau perwira kapal berdasarkan Pasal 251 UU Pelayaran. Prahulayar Indonesia mencatat bahwa sampai dengan hari ini belum ada hasil keputusan yang dikeluarkan oleh Mahkamah Pelayaran sehubungan dengan pelanggaran etika profesi atau kompetensi pelaut oleh Nakhoda KMP VIRGO TRANSPORT 8.</p>
+<p>Dalam hal pemeriksaan sehubungan dengan dugaan tindak pidana khusus di bidang Pelayaran, perlu dipastikan pula keterlibatan Penyidik Pegawai Negeri Sipil (“<strong>PPNS</strong>”) Pelayaran sesuai kewenangannya. Berdasarkan Pasal 282 dan Pasal 283 ayat (1) UU Pelayaran, PPNS di bidang pelayaran berwenang melakukan penyidikan tindak pidana di bidang pelayaran, dengan tetap berada di bawah koordinasi dan pengawasan Penyidik Polri sebagaimana diatur dalam Pasal 282 ayat (2) UU Pelayaran.</p>
+<p>Selain terhadap Nakhoda dan tiga pegawai Pemilik, Prahulayar Indonesia juga mencatat bahwa tim penyidik Direktorat Kepolisian Perairan dan Udara Polda Kalimantan Selatan telah menyampaikan akan melakukan pemeriksaan terhadap pejabat Kantor Kesyahbandaran dan Otoritas Pelabuhan Tanjung Perak Surabaya.<a href="#pr-fn1" class="footnote-ref" id="pr-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Prahulayar Indonesia mendorong agar penyidikan pidana terhadap Nakhoda kapal serta setiap petugas/pejabat yang berwenang yang diduga memiliki hubungan terkait penyebab terjadinya kecelakaan kapal atau yang berkaitan dengan pelaksanaan tanggung jawab profesi kepelautan berdasarkan UU Pelayaran untuk dilakukan setelah selesainya pemeriksaan kode etik profesi oleh Mahkamah Pelayaran.</p>
+<p>Pendekatan ini merujuk pada ketentuan Pasal 251 dalam UU Pelayaran dan pendekatan yang dilakukan dalam konteks dugaan pidana sehubungan dengan pelaksanaan tanggung jawab profesi pada sektor profesi lain, seperti pada profesi medis, yang dalam kondisi tertentu mensyaratkan adanya pemeriksan dan rekomendasi terlebih dahulu dari Majelis Kehormatan Disiplin Kedokteran Indonesia (“<strong>MKDKI</strong>”) sebelum pihak penyidik dapat memulai proses penyidikan pidana atas dugaan pelanggaran standar profesi, sebagaimana diatur dalam Pasal 308 ayat (1) <em>jo.</em> Pasal 273 ayat (1) huruf (a) Undang-Undang No. 17 Tahun 2023 tentang Kesehatan sebagaimana diubah terakhir kali dengan Undang-Undang No. 1 Tahun 2026.</p>
+<p>Pendekatan yang menempatkan penilaian profesional sebelum proses pidana bukan hal baru dalam sistem hukum Indonesia. Dalam jabatan notaris, Pasal 66 ayat (1) Undang-Undang No. 30 Tahun 2004 tentang Jabatan Notaris sebagaimana diubah terakhir kali dengan Undang-Undang No. 2 Tahun 2014 mensyaratkan bagi penyidik, penuntut umum, atau hakim untuk meminta persetujuan dari Majelis Kehormatan Notaris sekedar untuk memanggil Notaris untuk hadir dalam suatu proses pemeriksaan yang berkenaan dengan akta yang dibuatnya, atau pelaksanaan tanggung jawab profesinya. Sementara itu, dalam lingkungan peradilan militer, Pasal 123 ayat (1) Undang-Undang No. 31 Tahun 1997 tentang Peradilan Militer memberikan wewenang kepada Perwira Penyerah Perkara untuk menentukan apakah perkara dugaan tindak pidana yang dilakukan oleh prajurit di bawah komandonya diserahkan kepada pengadilan, diselesaikan menurut Hukum Disiplin Prajurit, atau ditutup demi kepentingan hukum, kecuali dalam pemeriksaan pelanggaran hak asasi manusia yang berat sebagaimana diatur dalam Pasal 49 Undang-Undang No. 26 Tahun 2000 tentang Pengadilan Hak Asasi Manusia.</p>
+<p>Prahulayar Indonesia mendorong reformasi hukum untuk pengaturan yang lebih tegas dan mendetail terkait dengan hal ini guna memberikan kepastian hukum dalam pelaksanaan tanggung jawab profesi di bidang Pelayaran, sekaligus memberikan perlindungan bagi profesi pelaut dari potensi kriminalisasi tanpa mengesampingkan pertanggungjawaban pidana atas perbuatan yang dinyatakan diduga memenuhi unsur tindak pidana berdasarkan pemeriksaan dan rekomendasi dari Mahkamah Pelayaran selaku otoritas yang berwenang memeriksa dugaan pelanggaran kompetensi pelaut.</p>
+<h4>Modifikasi Kapal dan Kesesuaian Wilayah Pelayaran</h4>
+<p>Prahulayar Indonesia mencermati bahwa KMP VIRGO TRANSPORT 8, yang sebelumnya bernama FERRY KURUSHIMA, aslinya dirancang untuk pelayaran perairan dekat pantai di Jepang pada rute Kokura-Matsuyama sepanjang kurang lebih 180 km, sementara di Indonesia, kapal tersebut melayani rute Surabaya-Banjarmasin sepanjang kurang lebih 490 km yang melintasi perairan terbuka Laut Jawa.<a href="#pr-fn2" class="footnote-ref" id="pr-fnref2" role="doc-noteref"><sup>2</sup></a> Pasal 1 angka 31 UU Pelayaran mendefinisikan kelaiklautan kapal sebagai keadaan kapal yang memenuhi berbagai persyaratan untuk berlayar di perairan tertentu. Sebagai kapal berbendera Indonesia, KMP VIRGO TRANSPORT 8 wajib diklasifikasikan pada Biro Klasifikasi Indonesia (“<strong>BKI</strong>”) berdasarkan Pasal 129 UU Pelayaran jo. Pasal 2 ayat (1) Peraturan Menteri Perhubungan No. 7 Tahun 2013 tentang Kewajiban Klasifikasi bagi Kapal Berbendera Indonesia pada Badan Klasifikasi sebagaimana diubah terakhir kali dengan Peraturan Menteri Perhubungan No. 61 Tahun 2014. Dalam klasifikasi BKI, daerah pelayaran ditetapkan berdasarkan permohonan pemilik dan hasil verifikasi teknis, antara lain melalui notasi P untuk pelayaran hingga 200 mil laut, L hingga 50 mil laut, dan T untuk perairan tenang.<a href="#pr-fn3" class="footnote-ref" id="pr-fnref3" role="doc-noteref"><sup>3</sup></a> Oleh karena itu, perlu dipastikan notasi daerah pelayaran yang dimohonkan dan diberikan untuk rute Surabaya-Banjarmasin beserta dasar penilaiannya.</p>
+<p>Kapal tersebut juga diduga mengalami modifikasi berupa penambahan pintu rampa di sisi kapal.<a href="#pr-fn4" class="footnote-ref" id="pr-fnref4" role="doc-noteref"><sup>4</sup></a> Pasal 125 ayat (2) UU Pelayaran mewajibkan perombakan kapal dilakukan berdasarkan gambar rancang bangun dan data yang telah memenuhi Perizinan Berusaha dari Pemerintah Pusat. Lebih lanjut Pasal 16 dan Pasal 17 Peraturan Menteri Perhubungan No. 54 Tahun 2021 tentang Pengesahan Gambar Rancang Bangun Kapal, Pelaksanaan dan Pengawasan Pembangunan dan Pengerjaan Kapal ("<strong>Permenhub No. 54/2021</strong>"), mewajibkan pemilik kapal untuk memperoleh pengesahan gambar rancang bangun perombakan dari Direktur Jenderal Perhubungan Laut sebelum perombakan dilaksanakan, dengan terlebih dahulu memberitahukan kepada Syahbandar untuk memperoleh surat pengantar. Lebih lanjut, Pasal 36 Permenhub No. 54/2021 mengatur bahwa pengawasan atas perombakan tersebut mencakup pemeriksaan kesesuaian fisik, uji stabilitas, dan uji coba berlayar. Setelah perombakan, Pasal 19 Permenhub No. 54/2021 mewajibkan dokumen dan sertifikat kapal disesuaikan dengan kondisi kapal.</p>
+<p>Dengan demikian, apabila modifikasi dilakukan sesuai ketentuan, seharusnya terdapat rangkaian dokumen yang dapat diperiksa: surat pengesahan gambar perombakan, surat pengantar Syahbandar, laporan pengawasan termasuk hasil uji stabilitas dan uji coba berlayar, serta sertifikat kelas dan sertifikat keselamatan yang telah disesuaikan, termasuk notasi daerah pelayarannya. Prahulayar Indonesia mendorong agar investigasi memeriksa keberadaan dan kesesuaian seluruh dokumen tersebut, serta peran Syahbandar, baik sebagai pihak yang menerima pemberitahuan perombakan maupun sebagai pihak yang menerbitkan Surat Persetujuan Berlayar (“<strong>SPB</strong>”).</p>
+<p>Selanjutnya, Prahulayar Indonesia juga mendorong pemerintah untuk mengkaji dan menerbitkan peraturan perundangan-undangan yang memberikan pengaturan yang lebih rinci dan sanksi yang lebih tegas sehubungan dengan proses modifikasi kapal, termasuk sanksi tegas bagi pejabat yang lalai dalam melakukan pemeriksaan atau pengawasan.</p>
+<h4>Investigasi Penyebab Kecelakaan</h4>
+<p>Prahulayar Indonesia turut mendukung pernyataan yang telah disampaikan oleh sejumlah pakar maritim dan transportasi publik, bahwa kecelakaan transportasi hampir tidak pernah disebabkan oleh satu faktor tunggal, melainkan oleh kombinasi berbagai faktor, mulai dari kondisi teknis kapal, pemuatan, cuaca, hingga faktor manusia dan pengawasan. Berdasarkan Pasal 2 dan Pasal 4 Peraturan Pemerintah No. 62 Tahun 2013 tentang Investigasi Kecelakaan Transportasi ("<strong>PP No. 62/2013</strong>"), investigasi kecelakaan transportasi dilakukan oleh Komite Nasional Keselamatan Transportasi ("<strong>KNKT</strong>") dengan prinsip tidak mencari kesalahan, tidak memberikan sanksi, dan tidak menentukan pihak yang menanggung kerugian. Berdasarkan Pasal 42 dan Pasal 44 ayat (2) PP No. 62/2013, KNKT menyampaikan laporan awal paling lambat 1 (satu) bulan setelah kecelakaan dan laporan akhir paling lambat 1 (satu) tahun setelah laporan awal. Lebih lanjut, berdasarkan Pasal 48 jo. Pasal 2 PP No. 62/2013, hasil investigasi KNKT juga tidak dapat digunakan sebagai alat bukti dalam proses peradilan.</p>
+<p>Dengan demikian, investigasi KNKT memegang peran penting untuk mengungkap penyebab kecelakaan secara menyeluruh dan merumuskan rekomendasi keselamatan agar tragedi serupa tidak terulang. Mengingat besarnya perhatian publik terhadap tragedi ini dan telah lewatnya satu bulan sejak kecelakaan pada 13 Oktober 2026, Prahulayar Indonesia mendorong KNKT untuk mempublikasikan laporan awal investigasi secara terbuka, agar masyarakat mendapatkan gambaran yang utuh dan berimbang mengenai penyebab kecelakaan.</p>
+<h4>Pemeriksaan Terhadap Pemilik/Operator Kapal</h4>
+<p>Prahulayar Indonesia mencatat adanya dugaan ketidaksesuaian dalam proses importasi KMP VIRGO TRANSPORT 8, yang saat ini juga tengah menjadi perhatian dan investigasi Kementerian Perhubungan. Dugaan tersebut perlu ditelusuri terkait dengan kepatuhan terhadap ketentuan yang mengatur impor kapal dalam keadaan tidak baru, termasuk batas usia kapal yang diperbolehkan.<a href="#pr-fn5" class="footnote-ref" id="pr-fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Sebagaimana telah banyak disuarakan oleh berbagai pengamat, usia kapal KMP VIRGO TRANSPORT 8 diduga telah mencapai 38 tahun ketika dilakukan impor ke Indonesia.<a href="#pr-fn6" class="footnote-ref" id="pr-fnref6" role="doc-noteref"><sup>6</sup></a> Peraturan Menteri Perdagangan No. 24 Tahun 2025 tentang Kebijakan dan Pengaturan Impor Barang dalam Keadaan Tidak Baru dan Limbah Non-Bahan Berbahaya dan Beracun sebagaimana diubah terakhir kali dengan Peraturan Menteri Perdagangan No. 23 Tahun 2026 mengatur bahwa kapal feri dengan tonase kotor di atas <em>gross tonnage</em> 4.000 ton (pos tarif 8901.10.80 dan 8901.10.90) termasuk Barang Modal dalam Keadaan Tidak Baru Kelompok C dengan usia paling lama 25 tahun. Baik berdasarkan data tonase <em>gross tonnage</em> 4.277 ton yang tercatat pada basis data pelayaran internasional maupun <em>gross tonnage</em> 8.540 ton sebagaimana disampaikan Kementerian Perhubungan,<a href="#pr-fn7" class="footnote-ref" id="pr-fnref7" role="doc-noteref"><sup>7</sup></a> KMP VIRGO TRANSPORT 8 termasuk dalam kelompok tersebut, namun tercatat masuk ke Indonesia pada usia sekitar 38 tahun, atau 13 tahun melampaui batas usia impor yang diizinkan untuk kelas kapal tersebut. Prahulayar Indonesia mencatat bahwa penyidikan telah menjangkau pihak operator kapal selain Nakhoda. Namun, mengingat kecelakaan ini juga melibatkan persoalan pengawasan, mulai dari proses importasi, modifikasi kapal, kesesuaian notasi daerah pelayaran, hingga penerbitan SPB, Prahulayar Indonesia mendorong agar penyidikan turut menelusuri pelaksanaan fungsi pengawasan oleh otoritas terkait, sehingga pertanggungjawaban atas tragedi ini dapat ditegakkan secara menyeluruh.</p>
+<p>Terkait dengan hal ini, Prahulayar Indonesia mendorong reformasi hukum untuk memperkuat kerangka regulasi pencegahan kecelakaan kapal, khususnya melalui penguatan pengawasan kelaiklautan kapal, peningkatan kepatuhan terhadap standar keselamatan, serta optimalisasi pelaksanaan peran dan kewenangan Syahbandar dalam pengawasan keselamatan dan keamanan pelayaran sebagaimana diatur dalam Pasal 207 dan Pasal 208 UU Pelayaran. Penguatan tersebut diperlukan untuk memastikan bahwa ketentuan yang telah ada dapat diterapkan secara efektif sebagai langkah pencegahan, termasuk melalui pengawasan kepatuhan terhadap persyaratan keselamatan sebelum kapal berlayar. Di sisi lain, investigasi keselamatan oleh KNKT juga memiliki peran penting dalam upaya pencegahan kecelakaan. Merujuk pada tugas dan fungsi KNKT berdasarkan Pasal 3 dan Pasal 4 Peraturan Presiden No. 102 Tahun 2022 tentang Komite Nasional Keselamatan Transportasi, KNKT tidak hanya mengidentifikasi akar penyebab kecelakaan, tetapi juga melaksanakan evaluasi, pemantauan, klarifikasi, pengkajian, dan sosialisasi atas rekomendasi dalam laporan akhir investigasi kecelakaan transportasi. Mekanisme tersebut penting untuk memastikan bahwa hasil investigasi dapat menjadi dasar bagi penyempurnaan kebijakan, regulasi, dan praktik keselamatan pelayaran secara berkelanjutan.</p>
+<p>Meski demikian, upaya peningkatan keselamatan pelayaran tidak cukup hanya dengan mengidentifikasi penyebab kecelakaan dan merumuskan rekomendasi perbaikan. Hasil investigasi juga perlu ditempatkan dalam kerangka evaluasi dan pertanggungjawaban yang jelas agar dapat menjadi dasar perbaikan terhadap penyelenggaraan pelayaran. Dalam hal ini, mekanisme pemeriksaan lanjutan atas kecelakaan kapal memiliki peran penting untuk mengevaluasi aspek profesionalitas serta kemungkinan adanya kesalahan atau kelalaian pihak-pihak terkait. Oleh karena itu, penguatan peran Mahkamah Pelayaran menjadi salah satu aspek yang perlu diperhatikan dalam mendorong penerapan standar keselamatan dan akuntabilitas yang lebih efektif.</p>
+<h4>Kompensasi untuk tindakan Penolongan</h4>
+<p>Prahulayar Indonesia juga menyampaikan apresiasi setinggi-tingginya kepada Nakhoda dan awak kapal MT MAUHAU IX, TB TCP, MV HAIDA, KM CAHAYA BAHARI, serta kapal nelayan Sri Asih, yang segera memberikan pertolongan dan berhasil mengevakuasi 108 korban selamat dan 6 korban meninggal dunia.<a href="#pr-fn8" class="footnote-ref" id="pr-fnref8" role="doc-noteref"><sup>8</sup></a> Tindakan tersebut menunjukkan solidaritas pelaut dan merupakan pelaksanaan kewajiban hukum yang diatur dalam Pasal 247 UU Pelayaran yang mewajibkan Nakhoda yang mengetahui terjadinya kecelakaan kapal lain untuk memberikan pertolongan. Kewajiban ini kembali dipertegas melalui Pasal 258 ayat (2) UU Pelayaran bagi kapal yang berada di dekat atau melintasi lokasi kecelakaan.</p>
+<p>Di sisi lain, Prahulayar Indonesia mengingatkan bahwa pihak-pihak yang memberikan pertolongan dalam kecelakaan kapal juga memiliki hak yang perlu diperhatikan. Pasal 560 jo. Pasal 568 Kitab Undang-Undang Hukum Dagang (“<strong>KUHD</strong>”) memberikan hak atas upah penolongan kepada pengusaha kapal, Nakhoda, dan anak buah kapal yang berhasil menyelamatkan jiwa korban kecelakaan kapal, yang besarnya dapat diperjanjikan atau ditetapkan oleh hakim berdasarkan kepantasan sebagaimana diatur dalam Pasal 561 KUHD. Selain itu, Pasal 38 Undang-Undang No. 29 Tahun 2014 tentang Pencarian dan Pertolongan memberikan hak atas penggantian biaya kepada pihak yang membantu operasi pencarian dan pertolongan atas permintaan Badan Nasional Pencarian dan Pertolongan (“<strong>Basarnas</strong>”). Prahulayar Indonesia mendorong agar hak atas upah penolongan dan penggantian biaya tersebut dipenuhi secara layak sesuai dengan ketentuan yang berlaku, serta mengharapkan adanya pengaturan hukum yang lebih jelas terkait dengan prosedur dan penghitungan kompensasi penolongan tersebut sehingga dapat meminimalisir potensi sengketa baru sehubungan dengan nilai kompensasi atau pembayaran kompensasi kepada pihak penolong.</p>
+<h4>Pemenuhan Hak Korban dan Ahli Waris</h4>
+<p>Prahulayar Indonesia mengapresiasi langkah PT Jasa Raharja (Persero) dan PT Asuransi Jasaraharja Putera yang telah menyalurkan santunan kepada ahli waris korban meninggal dunia masing-masing sebesar Rp50.000.000,00 dan Rp20.000.000,00.<a href="#pr-fn9" class="footnote-ref" id="pr-fnref9" role="doc-noteref"><sup>9</sup></a> Besaran santunan Jasa Raharja tersebut merupakan pemenuhan kewajiban pemberian santunan sesuai dengan Pasal 3 ayat (2) huruf (a) Peraturan Menteri Keuangan No. 15/PMK.010/2017 tentang Besar Santunan dan Iuran Wajib Dana Pertanggungan Wajib Kecelakaan Penumpang Alat Angkutan Penumpang Umum di Darat, Sungai/Danau, Feri/Penyeberangan, Laut, dan Udara (“<strong>PMK No. 15/2017</strong>”). Sementara itu, santunan Jasaraharja Putera diberikan melalui skema Asuransi Tanggung Jawab Pengangkut. Keduanya merupakan pelaksanaan kewajiban perusahaan angkutan di perairan untuk mengasuransikan tanggung jawabnya dan melaksanakan asuransi perlindungan dasar penumpang sebagaimana diatur dalam Pasal 41 ayat (3) UU Pelayaran.</p>
+<p>Prahulayar Indonesia mengapresiasi pernyataan Juru Bicara pemilik KMP VIRGO TRANSPORT 8, yang menegaskan bahwa bantuan uang yang telah diterima para korban bukan merupakan kompensasi final atas kecelakaan tersebut.<a href="#pr-fn10" class="footnote-ref" id="pr-fnref10" role="doc-noteref"><sup>10</sup></a> Pernyataan ini sejalan dengan ketentuan yang berlaku. Pasal 40 ayat (1) <em>jo.</em> Pasal 41 ayat (1) huruf (a) UU Pelayaran menempatkan tanggung jawab atas keselamatan penumpang, termasuk atas kematian atau lukanya penumpang, pada perusahaan angkutan di perairan. Santunan Jasa Raharja dan Asuransi Tanggung Jawab Pengangkut sebagaimana diuraikan di atas merupakan bentuk kompensasi yang besarannya telah ditentukan dalam peraturan dan polis asuransi. Namun, pembayaran tersebut tidak mengurangi tanggung jawab pengangkut, sebagaimana ditegaskan dalam Pasal 14 Peraturan Pemerintah No. 17 Tahun 1965 tentang Ketentuan-Ketentuan Pelaksanaan Dana Pertanggungan Wajib Kecelakaan Penumpang.</p>
+<p>Di sisi lain, Prahulayar Indonesia mencatat beredarnya surat pernyataan penerimaan santunan yang memuat klausul bahwa penerima tidak akan mengajukan tuntutan, klaim, maupun permintaan ganti rugi kepada Operator Kapal, yang keberadaannya telah dibantah oleh pihak perusahaan.<a href="#pr-fn11" class="footnote-ref" id="pr-fnref11" role="doc-noteref"><sup>11</sup></a> Terlepas dari benar atau tidaknya surat tersebut, klausul semacam itu pada hakikatnya membatasi tanggung jawab pengangkut sebatas nilai bantuan yang diberikan. Pasal 524 KUHD secara tegas menyatakan bahwa pengangkut tidak bebas untuk mempersyaratkan bahwa ia tidak bertanggung jawab, atau hanya bertanggung jawab sampai jumlah terbatas, atas kerugian yang disebabkan oleh kurang cukupnya pemeliharaan, perlengkapan, atau awak kapal, ketidaksesuaian kapal untuk pengangkutan, maupun kurang cukupnya pengawasan di kapal. Mengingat penyebab kecelakaan masih dalam proses investigasi, dan dengan memperhatikan berbagai dugaan sebagaimana diuraikan di atas, klausul yang melepaskan seluruh tuntutan korban pada tahap ini berpotensi bertentangan dengan ketentuan tersebut, sehingga berdasarkan Pasal 1320 <em>jo.</em> Pasal 1337 Kitab Undang-Undang Hukum Perdata (“<strong>KUHPerdata</strong>”) batal demi hukum dan tidak mengikat korban maupun ahli warisnya. Selain itu, sesuai Pasal 1853 KUHPerdata, perdamaian atas kepentingan keperdataan tidak menghalangi penuntutan pidana atas peristiwa yang bersangkutan.</p>
+<p>Pada peristiwa-peristiwa serupa sebelumnya, pemenuhan hak korban yang terpublikasi berhenti pada santunan Jasa Raharja, dan sejauh yang diketahui tidak berlanjut ke persidangan perdata. Pada tenggelamnya KMP YUNICEE di perairan Gilimanuk, Selat Bali (29 Juni 2021), Jasa Raharja menyerahkan santunan Rp50.000.000 kepada ahli waris korban meninggal dunia serta menjamin biaya perawatan korban luka-luka hingga maksimal Rp20.000.000 per orang.<a href="#pr-fn12" class="footnote-ref" id="pr-fnref12" role="doc-noteref"><sup>12</sup></a> Besaran yang sama diberikan pada terbakarnya KM EXPRESS CANTIKA 77 di perairan Naikliu, Kabupaten Kupang, Nusa Tenggara Timur (24 Oktober 2022).<a href="#pr-fn13" class="footnote-ref" id="pr-fnref13" role="doc-noteref"><sup>13</sup></a> Dalam kedua peristiwa, yang diberikan adalah santunan dasar sebagaimana diatur dalam PMK No. 15/2017. Dengan demikian, pola yang berlaku selama ini menempatkan santunan dasar sebagai titik akhir pemenuhan hak korban, padahal sebagaimana diuraikan di atas, santunan tersebut tidak mengurangi tanggung jawab pengangkut.</p>
+<p>Apabila merujuk pada preseden di yurisdiksi lain, tenggelamnya MV PRINCESS OF THE STARS di Filipina pada 21 Juni 2008 akibat diterjang topan menunjukkan bahwa kompensasi awal tidak menghapus kemungkinan tuntutan perdata. Sulpicio Lines selaku operator kapal awalnya menyatakan akan membayarkan santunan asuransi sebesar PHP 200.000 (sekitar Rp57,2 juta) per korban meninggal kepada ahli waris setiap korban meninggal dunia.<a href="#pr-fn14" class="footnote-ref" id="pr-fnref14" role="doc-noteref"><sup>14</sup></a> Namun, pada 18 September 2015, Manila Regional Trial Court memerintahkan Sulpicio Lines dan pihak terkait membayar ganti rugi sekitar PHP 241,76 juta (sekitar Rp68,9 miliar) kepada para penggugat yang tuntutannya dikabulkan, akibat kelalaian dalam pengoperasian kapal.<a href="#pr-fn15" class="footnote-ref" id="pr-fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<p>Berdasarkan hal tersebut, Prahulayar Indonesia mendorong reformasi terkait ketentuan nilai kompensasi bagi korban kecelakaan angkutan perairan. Sebagai perbandingan, Ahli waris korban kecelakaan pesawat berhak atas ganti rugi pengangkut sebesar Rp1.250.000.000 per penumpang berdasarkan Peraturan Menteri Perhubungan Nomor 77 Tahun 2011 tentang Tanggung Jawab Pengangkutan Angkutan Udara, di luar santunan dasar. Sebaliknya, ahli waris korban kecelakaan perairan hanya menerima total Rp70.000.000, yakni Rp50.000.000 dari Jasa Raharja dan Rp20.000.000 dari Jasaraharja Putera, atau hampir 18 kali lebih kecil. Dengan ini, Prahulayar Indonesia mendorong pemerintah untuk meninjau kembali besaran santunan dalam PMK No. 15/2017.</p>
+<h4><em>Salvage</em> dan Kewajiban Penyingkiran Kerangka Kapal</h4>
+<p>Prahulayar Indonesia mencatat bahwa bangkai KMP VIRGO TRANSPORT 8 saat ini berada di kedalaman sekitar 24 hingga 29 meter di perairan Masalembo.<a href="#pr-fn16" class="footnote-ref" id="pr-fnref16" role="doc-noteref"><sup>16</sup></a> Operasi <em>salvage</em> untuk pengangkatan kapal telah mulai dipersiapkan bersama tim ahli dan peralatan dari pihak Pemilik Kapal.<a href="#pr-fn17" class="footnote-ref" id="pr-fnref17" role="doc-noteref"><sup>17</sup></a> Hal ini pada prinsipnya sejalan dengan Pasal 13 ayat (1) dan Pasal 14 Ayat (1) Peraturan Menteri Perhubungan No. 71 Tahun 2013 tentang <em>Salvage</em> dan/atau Pekerjaan Bawah Air sebagaimana diubah terakhir kali dengan Peraturan Menteri Perhubungan No. 27 Tahun 2022 (“<strong>Permenhub No. 71/2013</strong>”) yang menempatkan kewajiban penyingkiran kerangka kapal pada Pemilik Kapal dan wajib diselesaikan paling lama 180 hari kalender sejak kapal kandas atau tenggelam. Prahulayar Indonesia mendorong otoritas untuk memastikan kewajiban tersebut dipenuhi dalam jangka waktu yang ditetapkan.</p>
+<p>Sebagaimana diatur dalam Pasal 18B Permenhub No. 71/2013 dan Pasal 12 <em>Nairobi International Convention on the Removal of Wrecks, 2007</em> (“<strong>Nairobi Convention</strong>”), KMP VIRGO TRANSPORT 8 seyogyanya memiliki jaminan pertanggungan asuransi atas tanggung jawab penyingkiran kerangka kapal. Terkait dengan hal ini meskipun Menteri Perhubungan telah memberikan teguran keras kepada operator kapal agar segera mengangkat kapal,<a href="#pr-fn18" class="footnote-ref" id="pr-fnref18" role="doc-noteref"><sup>18</sup></a> namun pihak operator kapal mengklaim bahwa dokumen kapal yang diperlukan untuk pengajuan klaim kepada penanggung asuransi masih berada dalam penguasaan penyidik sehingga menghambat proses penyingkiran kerangka kapal.<a href="#pr-fn19" class="footnote-ref" id="pr-fnref19" role="doc-noteref"><sup>19</sup></a> Prahulayar Indonesia memahami kewenangan penyidik untuk melakukan penyitaan dalam rangka pembuktian. Namun, mengingat 53 korban masih dalam pencarian, penyelaman telah dihentikan, dan kewajiban penyingkiran kerangka kapal dibatasi jangka waktu 180 hari, Prahulayar Indonesia mendorong penyidik untuk memfasilitasi akses terhadap dokumen tersebut, misalnya melalui penyediaan salinan resmi, agar kepentingan pembuktian dan percepatan pengangkatan kapal dapat berjalan beriringan.</p>
+<h4>Langkah Antisipasi untuk Musim Cuaca Ekstrem</h4>
+<p>Prahulayar Indonesia selanjutnya mengingatkan otoritas terkait untuk mengevaluasi sistem pengawasan terkait kepatuhan kapal terhadap aspek keselamatan pelayaran, khususnya menjelang musim cuaca ekstrem akhir tahun yang berlangsung sekitar November hingga Februari. Merujuk pada ketentuan Pasal 207 hingga Pasal 209 UU Pelayaran <em>jo</em>. Pasal 11 Peraturan Menteri Perhubungan No. 28 Tahun 2022 tentang Tata Cara Penerbitan Surat Persetujuan Berlayar dan Persetujuan Kegiatan Kapal di Pelabuhan, Syahbandar dapat menahan penerbitan SPB apabila kondisi cuaca membahayakan.</p>
+<p>Selain kewenangan Syahbandar, keputusan untuk berlayar juga berada di tangan Nakhoda. Sebagaimana telah diuraikan, Pasal 137 ayat (1) UU Pelayaran menempatkan Nakhoda sebagai pihak yang bertanggung jawab atas keselamatan kapal, pelayar, dan barang muatan. Kewenangan ini dilindungi oleh Pasal 138 ayat (4) UU Pelayaran, yang mewajibkan pemilik atau operator kapal untuk memberikan keleluasaan kepada Nakhoda dalam melaksanakan kewajibannya, termasuk ketika Nakhoda menolak untuk berlayar karena kondisi kapal atau pelayaran dinilai tidak aman. Dengan demikian, tidak ada tekanan komersial dari pemilik maupun operator kapal yang dapat mengesampingkan pertimbangan keselamatan Nakhoda.</p>
+<p>Prahulayar Indonesia mencatat bahwa dalam 10 tahun terakhir terdapat banyak kecelakaan kapal akibat cuaca buruk yang terjadi pada periode bulan Oktober hingga Februari, antara lain:</p>
+<div class="pr-table"><table>
+
+<thead>
+<tr class="header">
+<th><strong><span class="smallcaps">Nama Kapal</span></strong></th>
+<th><strong><span class="smallcaps">Waktu Insiden</span></strong></th>
+<th><strong><span class="smallcaps">Lokasi Insiden</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KM CERIA I</td>
+<td>10 Januari 2020 pukul 02.00 WIB</td>
+<td>Perairan Karimunjawa.</td>
+</tr>
+<tr class="even">
+<td>KM GRAHA ANGKASA 1</td>
+<td>3 Februari 2020 pukul 21.00 WITA</td>
+<td>Perairan Serei, Likupang, Kabupaten Minahasa Utara, Sulawesi Utara.</td>
+</tr>
+<tr class="odd">
+<td>KM BAHTERA MEGA</td>
+<td>10 Desember 2024 pukul 01.00 WIB</td>
+<td>Perairan Timur Masalembu, Jawa Timur.</td>
+</tr>
+<tr class="even">
+<td>KM PUTRI SAKINAH</td>
+<td>26 Desember 2025 pukul 20.45 WITA</td>
+<td>Selat Pulau Padar, kawasan Taman Nasional Komodo, Labuan Bajo, Manggarai Barat, NTT.</td>
+</tr>
+<tr class="odd">
+<td>KM CAHAYA INTAN CELEBES</td>
+<td>14 Februari 2026 pukul 09.00 WITA</td>
+<td>Perairan Teluk Bone, Sulawesi Selatan.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Secara bersamaan, informasi yang berkaitan dengan alur-pelayaran seperti kondisi arus dan pasang surut, serta kondisi cuaca wajib disebarluaskan secara <em>real-time</em> melalui antara lain, Maklumat Pelayaran, Berita Pelaut Indonesia (<em>Notice to Mariners</em>), dan Peringatan Navigasi (<em>Navigational Warnings</em>).</p>
+<p>Dalam konteks tersebut, Prahulayar Indonesia mendorong evaluasi terhadap mekanisme pengawasan kepatuhan kapal yang berjalan saat ini, khususnya untuk memastikan informasi prakiraan dan peringatan dini cuaca dari Badan Meteorologi, Klimatologi, dan Geofisika dapat secara efektif diterjemahkan menjadi tindakan pengawasan nyata, mulai dari bagaimana Syahbandar menindaklanjuti data tersebut, bagaimana kepatuhan Nakhoda terhadap kewajiban pemantauan cuaca diverifikasi, serta bagaimana keputusan terkait penerbitan atau penundaan SPB dilakukan ketika terdapat potensi cuaca ekstrem.</p>
+<p>Prahulayar Indonesia juga mendorong agar mekanisme tersebut dikembangkan secara lebih antisipatif, dengan memanfaatkan prakiraan cuaca yang tersedia sebelum kondisi cuaca mencapai tingkat yang membahayakan. Dengan demikian, pengawasan terkait kepatuhan tidak hanya bergantung pada penyampaian peringatan melalui Maklumat Pelayaran, tetapi dapat menjadi bagian dari sistem pengawasan keselamatan yang berlangsung secara lebih konsisten dan terintegrasi. Menjelang periode Natal dan Tahun Baru, evaluasi dan penguatan mekanisme ini perlu dilakukan lebih awal sebagai langkah mitigasi menghadapi potensi cuaca ekstrem yang dapat berlangsung dari akhir tahun hingga awal tahun berikutnya.</p>
+<p>Prahulayar Indonesia berharap peristiwa ini menjadi momentum bagi seluruh pemangku kepentingan, baik pemerintah, operator kapal, maupun otoritas pelabuhan, untuk memperkuat budaya keselamatan pelayaran secara menyeluruh dan berkelanjutan.</p>
+<p>Jakarta, 20 Oktober 2026</p>
+<p>Prahulayar Indonesia</p>
+<aside class="pr-notes" aria-label="Catatan kaki">
+
+<ol>
+<li id="pr-fn1"><p>Selocahyo Basoeki Utomo S, "Syahbandar Tanjung Perak Diperiksa Terkait Izin Berlayar Kapal Virgo Transport 8 dari Surabaya ke Banjarmasin", 18 September 2026, dapat diakses melalui: <a href="https://koran-jakarta.com/2026-09-18/syahbandar-tanjung-perak-diperiksa-terkait-surat-persetujuan-berlayar-kmp-virgo-transport-8-dari-surabaya-ke-banjarmasin" target="_blank" rel="noopener">https://koran-jakarta.com/2026-09-18/syahbandar-tanjung-perak-diperiksa-terkait-surat-persetujuan-berlayar-kmp-virgo-transport-8-dari-surabaya-ke-banjarmasin</a>.<a href="#pr-fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn2"><p>Kompas.id, "KMP Virgo Tidak Sesuai Desain Awal", 18 September 2026, dapat diakses melalui: <a href="https://www.kompas.id/artikel/kmp-virgo-tidak-sesuai-desain-awal" target="_blank" rel="noopener">https://www.kompas.id/artikel/kmp-virgo-tidak-sesuai-desain-awal</a><a href="#pr-fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn3"><p>PT Biro Klasifikasi Indonesia (Persero), materi presentasi "Ship Type &amp; Notation", dapat diakses melalui: <a href="https://www.slideshare.net/slideshow/notasi-kapal-1pdf/256283167" target="_blank" rel="noopener">https://www.slideshare.net/slideshow/notasi-kapal-1pdf/256283167</a>.<a href="#pr-fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn4"><p>CNN Indonesia, "KM Virgo 8 Terbalik di Laut Jawa, Dugaan Modifikasi Jadi Sorotan", 21 September 2026, dapat diakses melalui: <a href="https://www.cnnindonesia.com/nasional/20260921160929-20-1406412/km-virgo-8-terbalik-di-laut-jawa-dugaan-modifikasi-jadi-sorotan" target="_blank" rel="noopener">https://www.cnnindonesia.com/nasional/20260921160929-20-1406412/km-virgo-8-terbalik-di-laut-jawa-dugaan-modifikasi-jadi-sorotan</a><a href="#pr-fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn5"><p>Andhika Prasetyo, “Kemenhub Investigasi Dugaan Pelanggaran Impor Kapal Virgo Transport 8”, 16 September 2026, dapat diakses melalui: <a href="https://mediaindonesia.com/ekonomi/934276/kemenhub-investigasi-dugaan-pelanggaran-impor-kapal-virgo-transport-8" target="_blank" rel="noopener">https://mediaindonesia.com/ekonomi/934276/kemenhub-investigasi-dugaan-pelanggaran-impor-kapal-virgo-transport-8</a>.<a href="#pr-fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn6"><p>Wahyu Praditya Purnama, “Usia KMP Virgo Transport 8 Langgar Permendag 24/2025: Dituding Biang Kerok Tenggelam di Laut Jawa”, 20 September 2026, dapat diakses melalui: <a href="https://www.inilah.com/usia-kmp-virgo-transport-8-langgar-permendag-242025-dituding-biang-kerok-tenggelam-di-laut-jawa" target="_blank" rel="noopener">https://www.inilah.com/usia-kmp-virgo-transport-8-langgar-permendag-242025-dituding-biang-kerok-tenggelam-di-laut-jawa</a>.<a href="#pr-fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn7"><p>Kompas TV, "Profil dan Spesifikasi KM Virgo Transport 8 yang Alami Kecelakaan di Laut Jawa", 13 September 2026, dapat diakses melalui: <a href="https://www.kompas.tv/nasional/690461/profil-dan-spesifikasi-km-virgo-transport-8-yang-alami-kecelakaan-di-laut-jawa" target="_blank" rel="noopener">https://www.kompas.tv/nasional/690461/profil-dan-spesifikasi-km-virgo-transport-8-yang-alami-kecelakaan-di-laut-jawa</a>; Direktorat Jenderal Perhubungan Laut, Kementerian Perhubungan RI, "Tanggap Darurat Insiden KMP Virgo Transport 8, Kemenhub Koordinasikan Operasi SAR dan Evakuasi Korban", 13 September 2026, dapat diakses melalui: <a href="https://maritimhub.kemenhub.go.id/publikasi/berita/tanggap-darurat-insiden-kmp-virgo-transport-8-kemenhub-koordinasikan-operasi-sar-dan-evakuasi-korban" target="_blank" rel="noopener">https://maritimhub.kemenhub.go.id/publikasi/berita/tanggap-darurat-insiden-kmp-virgo-transport-8-kemenhub-koordinasikan-operasi-sar-dan-evakuasi-korban</a>.<a href="#pr-fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn8"><p>Kementerian Sekretariat Negara RI, "Presiden Prabowo Perintahkan Investigasi Menyeluruh KMP Virgo Transport 8, Pastikan Hak Keluarga Korban Terpenuhi", 16 September 2026, dapat diakses melalui: <a href="https://setneg.go.id/baca/index/presiden_prabowo_perintahkan_investigasi_menyeluruh_kmp_virgo_transport_8_pastikan_hak_keluarga_korban_terpenuhi" target="_blank" rel="noopener">https://setneg.go.id/baca/index/presiden_prabowo_perintahkan_investigasi_menyeluruh_kmp_virgo_transport_8_pastikan_hak_keluarga_korban_terpenuhi</a><a href="#pr-fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn9"><p>Bisnis.com, "Jasa Raharja Siapkan Santunan Rp70 Juta untuk Korban KM Virgo Transport 8", 14 September 2026, dapat diakses melalui: <a href="https://kabar24.bisnis.com/read/20260914/15/2003850/jasa-raharja-siapkan-santunan-rp70-juta-untuk-korban-km-virgo-transport-8" target="_blank" rel="noopener">https://kabar24.bisnis.com/read/20260914/15/2003850/jasa-raharja-siapkan-santunan-rp70-juta-untuk-korban-km-virgo-transport-8</a><a href="#pr-fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn10"><p>Jawa Pos, "Pemilik KM Virgo 8 Bantah Minta Keluarga Korban Tak Gugat usai Diberi Tali Asih Rp 500 Ribu", 19 September 2026, dapat diakses melalui: <a href="https://www.jawapos.com/kasuistika/2609190167/pemilik-km-virgo-8-bantah-minta-keluarga-korban-tak-gugat-usai-diberi-tali-asih-rp-500-ribu" target="_blank" rel="noopener">https://www.jawapos.com/kasuistika/2609190167/pemilik-km-virgo-8-bantah-minta-keluarga-korban-tak-gugat-usai-diberi-tali-asih-rp-500-ribu</a>.<a href="#pr-fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn11"><p>Inilah.com, "Surat 'Damai' KMP Virgo Beredar, Ada Klausul tak Akan Tuntut Perusahaan", 18 September 2026, dapat diakses melalui: <a href="https://www.inilah.com/surat-damai-kmp-virgo-beredar-ada-klausul-tak-akan-tuntut-perusahaan" target="_blank" rel="noopener">https://www.inilah.com/surat-damai-kmp-virgo-beredar-ada-klausul-tak-akan-tuntut-perusahaan</a>.<a href="#pr-fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn12"><p>Antara Bali, “Jasa Raharja serahkan santunan korban KMP Yunicee Rp862 juta”, 5 Agustus 2021, dapat diakses melalui: <a href="https://bali.antaranews.com/berita/247038/jasa-raharja-serahkan-santunan-korban-kmp-yunicee-rp862-juta" target="_blank" rel="noopener">https://bali.antaranews.com/berita/247038/jasa-raharja-serahkan-santunan-korban-kmp-yunicee-rp862-juta</a>.<a href="#pr-fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn13"><p>Republika, “Jasa Raharja Pastikan Beri Santunan Korban Kecelakaan KM Cantika Express”, 26 Oktober 2022, dapat diakses melalui: <a href="https://ekonomi.republika.co.id/berita/rkdcxq349/jasa-raharja-pastikan-beri-santunan-korban-kecelakaan-km-cantika-express" target="_blank" rel="noopener">https://ekonomi.republika.co.id/berita/rkdcxq349/jasa-raharja-pastikan-beri-santunan-korban-kecelakaan-km-cantika-express</a>.<a href="#pr-fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn14"><p>Safety4Sea, "Learn from the past: The Princess of the Seas deadly sinking,” June 22, 2018, <a href="https://safety4sea.com/cm-learn-from-the-past-the-princess-of-the-seas-deadly-sinking/" target="_blank" rel="noopener">https://safety4sea.com/cm-learn-from-the-past-the-princess-of-the-seas-deadly-sinking/</a>.<a href="#pr-fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn15"><p>Associated Press via Fox News, “Philippine Court Orders Owners of Capsized Ferry to Pay $5.5M in Damages”, 14 Oktober 2015, dapat diakses melalui: <a href="https://www.foxnews.com/world/philippine-court-orders-owners-of-capsized-ferry-to-pay-5-5m-in-damages" target="_blank" rel="noopener">https://www.foxnews.com/world/philippine-court-orders-owners-of-capsized-ferry-to-pay-5-5m-in-damages</a><a href="#pr-fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn16"><p>Nebby MR, “Pengangkatan KM Virgo Mulai Disiapkan, Tim Cek Kondisi Kapal di Dasar Laut”, 18 September 2026, dapat diakses melalui: <a href="https://www.inilah.com/pengangkatan-km-virgo-mulai-disiapkan-tim-cek-kondisi-kapal-di-dasar-laut" target="_blank" rel="noopener">https://www.inilah.com/pengangkatan-km-virgo-mulai-disiapkan-tim-cek-kondisi-kapal-di-dasar-laut</a>.<a href="#pr-fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn17"><p>Febri Prasetyo, Garudea Prabawati, “Basarnas: Operasi Pembalikan KM Virgo Sepenuhnya Tanggung Jawab Perusahaan dan Asuransi”, 21 September 2026, dapat diakses melalui: <a href="https://www.tribunnews.com/nasional/7885458/basarnas-operasi-pembalikan-km-virgo-sepenuhnya-tanggung-jawab-perusahaan-dan-asuransi" target="_blank" rel="noopener">https://www.tribunnews.com/nasional/7885458/basarnas-operasi-pembalikan-km-virgo-sepenuhnya-tanggung-jawab-perusahaan-dan-asuransi</a>.<a href="#pr-fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn18"><p>Rikhul Jannah, “Pengangkatan Bangkai Kapal Virgo Transport 8 Dijadwalkan Oktober Ini”, NU Online, 4 Oktober 2026, dapat diakses melalui: <a href="https://nu.or.id/nasional/pengangkatan-bangkai-kapal-virgo-transport-8-dijadwalkan-oktober-ini-XBXEb" target="_blank" rel="noopener">https://nu.or.id/nasional/pengangkatan-bangkai-kapal-virgo-transport-8-dijadwalkan-oktober-ini-XBXEb</a>.<a href="#pr-fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="pr-fn19"><p>Kompas TV, “Keluarga Korban KM Virgo Minta Kepastian ‘Operasi Salvage’ Pengangkatan Bangkai Kapal”, Oktober 2026, dapat diakses melalui: <a href="https://www.kompas.tv/regional/694804/keluarga-korban-km-virgo-minta-kepastian-operasi-salvage-pengangkatan-bangkai-kapal-jn" target="_blank" rel="noopener">https://www.kompas.tv/regional/694804/keluarga-korban-km-virgo-minta-kepastian-operasi-salvage-pengangkatan-bangkai-kapal-jn</a>.<a href="#pr-fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+            </div>
+          </details>
+          <a class="src" href="https://mediaindonesia.com/ekonomi/947171/sebulan-pascakecelakaan-virgo-transport-8-prahulayar-desak-audit-keselamatan-kapal" target="_blank" rel="noopener">Liputan Media Indonesia →</a>
         </article>
         <article class="statement">
           <div><time datetime="2026-09">September 2026</time><span class="kind">Sikap</span></div>
@@ -334,7 +510,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
         <article>
           <div><time datetime="2025-09-23">23 September 2025</time><span class="kind">Kegiatan</span></div>
           <h3>Deklarasi Asosiasi Praktisi Hukum Pelayaran Indonesia</h3>
-          <p>Prahulayar Indonesia dideklarasikan di Jakarta sebagai wadah pembaruan hukum pelayaran nasional, bersamaan dengan diskusi “Quo Vadis Hukum Pelayaran di Indonesia” dalam rangka Hari Maritim Nasional.</p>
+          <p>Prahulayar Indonesia dideklarasikan di Jakarta sebagai wadah kolaborasi para pemangku kepentingan di bidang pelayaran, didorong semangat Hari Maritim Nasional dan 80 tahun kemerdekaan Republik Indonesia. Bama Djokonugroho ditunjuk sebagai Ketua Umum pertama.</p>
           <a class="src" href="https://www.hukumonline.com/berita/a/asosiasi-praktisi-hukum-pelayaran-indonesia-dideklarasikan--jadi-wadah-pembaruan-hukum-pelayaran-nasional-lt68d3609c1a2d6" target="_blank" rel="noopener">Baca di Hukumonline →</a>
         </article>
       </div>
@@ -349,7 +525,7 @@ section.block + section.block { border-top: 1px solid var(--line); }
           <h2>Naik ke kapal bersama kami.</h2>
           <p>Keanggotaan terbuka bagi siapa saja yang berkecimpung atau berminat pada hukum pelayaran, apa pun latar belakang profesinya.</p>
           <ol class="steps">
-            <li>Hubungi kami melalui LinkedIn atau Instagram.</li>
+            <li>Hubungi kami melalui email secretariat@prahulayarindonesia.org, LinkedIn, atau Instagram.</li>
             <li>Sampaikan nama, profesi, dan instansi Anda.</li>
             <li>Tim kami akan menghubungi Anda untuk proses selanjutnya.</li>
           </ol>
@@ -376,13 +552,12 @@ section.block + section.block { border-top: 1px solid var(--line); }
     <div class="wrap">
       <div class="sec-head">
         <div class="bearing">Kontak</div>
-        <h2>Hubungi sekretariat.</h2>
+        <h2>Hubungi kami.</h2>
       </div>
       <div class="contact">
+        <div><span class="label">Email</span><span class="val"><a href="mailto:secretariat@prahulayarindonesia.org">secretariat@prahulayarindonesia.org</a></span></div>
         <div><span class="label">Instagram</span><span class="val"><a href="https://www.instagram.com/prahulayarindonesia/" target="_blank" rel="noopener">@prahulayarindonesia</a></span></div>
         <div><span class="label">LinkedIn</span><span class="val"><a href="https://www.linkedin.com/company/asosiasi-praktisi-hukum-pelayaran-indonesia/" target="_blank" rel="noopener">Asosiasi Praktisi Hukum Pelayaran Indonesia</a></span></div>
-        <div><span class="label">Email</span><span class="val placeholder">Segera hadir</span></div>
-        <div><span class="label">Sekretariat</span><span class="val">Jakarta, Indonesia</span></div>
       </div>
     </div>
   </section>
@@ -397,5 +572,12 @@ section.block + section.block { border-top: 1px solid var(--line); }
     <span>© 2026 Prahulayar Indonesia</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  function openPR(){ if (location.hash.indexOf('#siaran-pers')===0 || location.hash.indexOf('#pr-fn')===0) { var d=document.getElementById('siaran-pers-isi'); if (d) d.open=true; } }
+  openPR(); window.addEventListener('hashchange', openPR);
+})();
+</script>
 </body>
 </html>
